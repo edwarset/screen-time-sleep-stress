@@ -1,0 +1,12 @@
+{
+    "Python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "NumPy": "2.4.6",
+    "Pandas": "2.2.3",
+    "SciPy": "1.16.3",
+    "Scikit-learn": "1.6.1",
+    "Matplotlib": "3.10.0",
+    "Split_Seed": 42,
+    "Outer_CV_Seed": 42,
+    "Inner_CV_Seed": 123,
+    "Permutation_Seed": 42
+}

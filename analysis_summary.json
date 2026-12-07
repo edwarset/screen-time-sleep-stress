@@ -1,3 +1,7 @@
 {
-  "note": "Original analysis summary not included in recovered files; see cleaning report and dataset."
+  "records": 15000,
+  "original_columns": 13,
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "provenance": "unverified"
 }

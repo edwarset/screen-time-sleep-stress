@@ -1,0 +1,151 @@
+Configuration,Fold,Features,RMSE
+Ungated - All Features,1,12,0.6011258253661715
+Ungated - All Features,2,12,0.6312387636939712
+Ungated - All Features,3,12,0.6189771182895644
+Ungated - All Features,4,12,0.6186451490852567
+Ungated - All Features,5,12,0.6239747272502687
+Ungated - All Features,6,12,0.6153115134118717
+Ungated - All Features,7,12,0.6218788362566026
+Ungated - All Features,8,12,0.599835299279232
+Ungated - All Features,9,12,0.6285681792979159
+Ungated - All Features,10,12,0.6251913892036691
+Ungated - All Features,11,12,0.6380786682504132
+Ungated - All Features,12,12,0.613350056462566
+Ungated - All Features,13,12,0.6107564172049914
+Ungated - All Features,14,12,0.6183166525524431
+Ungated - All Features,15,12,0.6071593432571062
+Ungated - All Features,16,12,0.6136262022440832
+Ungated - All Features,17,12,0.6295245155440584
+Ungated - All Features,18,12,0.6175448235190761
+Ungated - All Features,19,12,0.6031879184268559
+Ungated - All Features,20,12,0.6392498784584197
+Ungated - All Features,21,12,0.6096062879210028
+Ungated - All Features,22,12,0.6007998964454687
+Ungated - All Features,23,12,0.6222543606483629
+Ungated - All Features,24,12,0.6337187842934401
+Ungated - All Features,25,12,0.6267661055254576
+Remove User ID Only,1,11,0.6031146058271556
+Remove User ID Only,2,11,0.6316856146245048
+Remove User ID Only,3,11,0.6209012555368753
+Remove User ID Only,4,11,0.6178864660804378
+Remove User ID Only,5,11,0.6234638139538791
+Remove User ID Only,6,11,0.6147586913766326
+Remove User ID Only,7,11,0.622650409594
+Remove User ID Only,8,11,0.6015811030763826
+Remove User ID Only,9,11,0.6284382350456311
+Remove User ID Only,10,11,0.6248418255578893
+Remove User ID Only,11,11,0.6398703755985273
+Remove User ID Only,12,11,0.6113925408498119
+Remove User ID Only,13,11,0.6137589598731448
+Remove User ID Only,14,11,0.6169365548752169
+Remove User ID Only,15,11,0.6074382540917902
+Remove User ID Only,16,11,0.613081036742649
+Remove User ID Only,17,11,0.6261142783654896
+Remove User ID Only,18,11,0.6209654670560906
+Remove User ID Only,19,11,0.6029399671148354
+Remove User ID Only,20,11,0.63666843445546
+Remove User ID Only,21,11,0.6114760752130018
+Remove User ID Only,22,11,0.6004108165395979
+Remove User ID Only,23,11,0.6214801609814408
+Remove User ID Only,24,11,0.6325639237408495
+Remove User ID Only,25,11,0.6267014286030856
+Remove Mental Fatigue Only,1,11,0.8484610858721641
+Remove Mental Fatigue Only,2,11,0.8388796924702419
+Remove Mental Fatigue Only,3,11,0.86235248828734
+Remove Mental Fatigue Only,4,11,0.8674405234380882
+Remove Mental Fatigue Only,5,11,0.8532135181729645
+Remove Mental Fatigue Only,6,11,0.8503464320083762
+Remove Mental Fatigue Only,7,11,0.8718070578271422
+Remove Mental Fatigue Only,8,11,0.8426337702489799
+Remove Mental Fatigue Only,9,11,0.868751537069548
+Remove Mental Fatigue Only,10,11,0.851034227569097
+Remove Mental Fatigue Only,11,11,0.8532942872882181
+Remove Mental Fatigue Only,12,11,0.8820676990060622
+Remove Mental Fatigue Only,13,11,0.8483053779707155
+Remove Mental Fatigue Only,14,11,0.8475470227891087
+Remove Mental Fatigue Only,15,11,0.8374789663591283
+Remove Mental Fatigue Only,16,11,0.852246033314405
+Remove Mental Fatigue Only,17,11,0.8578986769358141
+Remove Mental Fatigue Only,18,11,0.8409254494292494
+Remove Mental Fatigue Only,19,11,0.8400326446184507
+Remove Mental Fatigue Only,20,11,0.884884441646349
+Remove Mental Fatigue Only,21,11,0.8324894093302856
+Remove Mental Fatigue Only,22,11,0.8585552208377966
+Remove Mental Fatigue Only,23,11,0.8625517248170146
+Remove Mental Fatigue Only,24,11,0.8644444242626798
+Remove Mental Fatigue Only,25,11,0.8526820745620685
+Original Gated,1,10,0.8495875486201143
+Original Gated,2,10,0.8411177637534186
+Original Gated,3,10,0.8591691746352246
+Original Gated,4,10,0.8679132129112129
+Original Gated,5,10,0.847303512750884
+Original Gated,6,10,0.8452277733139211
+Original Gated,7,10,0.8711506589755569
+Original Gated,8,10,0.83787316917623
+Original Gated,9,10,0.870212698410724
+Original Gated,10,10,0.8510962010874834
+Original Gated,11,10,0.8557300217865529
+Original Gated,12,10,0.8828716577109637
+Original Gated,13,10,0.8472758781186448
+Original Gated,14,10,0.8483391504965946
+Original Gated,15,10,0.8350063292116112
+Original Gated,16,10,0.849978948911658
+Original Gated,17,10,0.8610137116969699
+Original Gated,18,10,0.8383819177852092
+Original Gated,19,10,0.8390931517120337
+Original Gated,20,10,0.8835156364157417
+Original Gated,21,10,0.8329669760026871
+Original Gated,22,10,0.8552336413073636
+Original Gated,23,10,0.861665934471961
+Original Gated,24,10,0.8640303115281334
+Original Gated,25,10,0.8498203208169255
+Strict Gate - No Sleep Quality,1,9,1.1712538438427111
+Strict Gate - No Sleep Quality,2,9,1.1770862911271556
+Strict Gate - No Sleep Quality,3,9,1.1815227308718237
+Strict Gate - No Sleep Quality,4,9,1.1899255771940862
+Strict Gate - No Sleep Quality,5,9,1.197818483738656
+Strict Gate - No Sleep Quality,6,9,1.1765204809134313
+Strict Gate - No Sleep Quality,7,9,1.1849733588071976
+Strict Gate - No Sleep Quality,8,9,1.1824476383394078
+Strict Gate - No Sleep Quality,9,9,1.2027499868226161
+Strict Gate - No Sleep Quality,10,9,1.1781853739754165
+Strict Gate - No Sleep Quality,11,9,1.2120332575066983
+Strict Gate - No Sleep Quality,12,9,1.1846831590040552
+Strict Gate - No Sleep Quality,13,9,1.182093188478036
+Strict Gate - No Sleep Quality,14,9,1.1604481564900335
+Strict Gate - No Sleep Quality,15,9,1.1715682352785755
+Strict Gate - No Sleep Quality,16,9,1.163371439666687
+Strict Gate - No Sleep Quality,17,9,1.196774758595876
+Strict Gate - No Sleep Quality,18,9,1.1690959423777847
+Strict Gate - No Sleep Quality,19,9,1.1735339347685445
+Strict Gate - No Sleep Quality,20,9,1.2257413667925374
+Strict Gate - No Sleep Quality,21,9,1.1677688822141454
+Strict Gate - No Sleep Quality,22,9,1.181221325104528
+Strict Gate - No Sleep Quality,23,9,1.2031430907966887
+Strict Gate - No Sleep Quality,24,9,1.163094105202923
+Strict Gate - No Sleep Quality,25,9,1.1800282613517101
+Two Features Only,1,2,0.8519895735460478
+Two Features Only,2,2,0.8324764051191594
+Two Features Only,3,2,0.8550832825924304
+Two Features Only,4,2,0.8650152622728787
+Two Features Only,5,2,0.8507343426940883
+Two Features Only,6,2,0.8437882026320309
+Two Features Only,7,2,0.8752211123901121
+Two Features Only,8,2,0.8403129943100144
+Two Features Only,9,2,0.8728513719735576
+Two Features Only,10,2,0.8463701819570864
+Two Features Only,11,2,0.8515827856398548
+Two Features Only,12,2,0.8787396055540925
+Two Features Only,13,2,0.8448595927267221
+Two Features Only,14,2,0.8454734350247748
+Two Features Only,15,2,0.8353703591832731
+Two Features Only,16,2,0.8546837227650647
+Two Features Only,17,2,0.8532407438638694
+Two Features Only,18,2,0.8325696186717215
+Two Features Only,19,2,0.8428972495829986
+Two Features Only,20,2,0.8907470344924449
+Two Features Only,21,2,0.8309062812032662
+Two Features Only,22,2,0.8596993020863026
+Two Features Only,23,2,0.860889443517643
+Two Features Only,24,2,0.8686861601432598
+Two Features Only,25,2,0.8472428320303569
