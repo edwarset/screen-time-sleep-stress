@@ -1,1385 +1,1420 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SQL analysis | Screen / Sleep Lab</title><link rel="stylesheet" href="assets/style.css"></head><body><header><div class="brand">◒ SCREEN / SLEEP <small>LAB</small></div><nav aria-label="Main navigation"><a href="index.html" class="">Overview</a><a href="cleaning.html" class="">Data</a><a href="sql.html" class="active">SQL analysis</a><a href="eda.html" class="">Exploration</a><a href="findings.html" class="">Findings</a><a href="redesign.html" class="">Visual design</a><a href="models.html" class="">Model results</a><a href="methodology.html" class="">Methodology</a><a href="assignment8.html" class="">Interactive lab</a><a href="resources.html" class="">Resources</a></nav></header><main><section class="lead"><span class="eyebrow">RESEARCH PORTFOLIO · SETH EDWARDS</span><h1>SQL analysis</h1><p>Eight original queries with matching uploaded CSV outputs. Query 8 joins a derived occupation list, not an independent lookup table.</p></section><a class="download" href="data/sql_queries.sql">Download SQL</a><section class="card"><h2>01 · Basic Selection</h2><pre>SELECT user_id, daily_screen_time_hours, sleep_duration_hours, sleep_quality_score FROM sleep_data LIMIT 20;</pre><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>user_id</th>
-      <th>daily_screen_time_hours</th>
-      <th>sleep_duration_hours</th>
-      <th>sleep_quality_score</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>3.260000</td>
-      <td>5.310000</td>
-      <td>7.720000</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>1.850000</td>
-      <td>7.360000</td>
-      <td>9.700000</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>3.040000</td>
-      <td>4.500000</td>
-      <td>6.380000</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>9.000000</td>
-      <td>6.680000</td>
-      <td>5.530000</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>3.520000</td>
-      <td>7.570000</td>
-      <td>6.690000</td>
-    </tr>
-    <tr>
-      <td>6</td>
-      <td>7.260000</td>
-      <td>7.790000</td>
-      <td>6.160000</td>
-    </tr>
-    <tr>
-      <td>7</td>
-      <td>4.560000</td>
-      <td>6.810000</td>
-      <td>6.810000</td>
-    </tr>
-    <tr>
-      <td>8</td>
-      <td>3.360000</td>
-      <td>6.500000</td>
-      <td>8.750000</td>
-    </tr>
-    <tr>
-      <td>9</td>
-      <td>2.300000</td>
-      <td>7.570000</td>
-      <td>8.050000</td>
-    </tr>
-    <tr>
-      <td>10</td>
-      <td>9.750000</td>
-      <td>4.730000</td>
-      <td>5.520000</td>
-    </tr>
-    <tr>
-      <td>11</td>
-      <td>5.690000</td>
-      <td>7.400000</td>
-      <td>5.780000</td>
-    </tr>
-    <tr>
-      <td>12</td>
-      <td>2.030000</td>
-      <td>8.600000</td>
-      <td>5.790000</td>
-    </tr>
-    <tr>
-      <td>13</td>
-      <td>2.790000</td>
-      <td>7.410000</td>
-      <td>10.000000</td>
-    </tr>
-    <tr>
-      <td>14</td>
-      <td>4.670000</td>
-      <td>4.230000</td>
-      <td>4.660000</td>
-    </tr>
-    <tr>
-      <td>15</td>
-      <td>5.900000</td>
-      <td>6.530000</td>
-      <td>5.360000</td>
-    </tr>
-    <tr>
-      <td>16</td>
-      <td>2.640000</td>
-      <td>7.630000</td>
-      <td>7.140000</td>
-    </tr>
-    <tr>
-      <td>17</td>
-      <td>3.500000</td>
-      <td>4.220000</td>
-      <td>8.250000</td>
-    </tr>
-    <tr>
-      <td>18</td>
-      <td>8.050000</td>
-      <td>7.810000</td>
-      <td>6.230000</td>
-    </tr>
-    <tr>
-      <td>19</td>
-      <td>4.760000</td>
-      <td>5.410000</td>
-      <td>6.820000</td>
-    </tr>
-    <tr>
-      <td>20</td>
-      <td>1.010000</td>
-      <td>6.940000</td>
-      <td>8.610000</td>
-    </tr>
-  </tbody>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>SQL analysis | Screen / Sleep Lab</title><link href="assets/style.css?v=restored-1" rel="stylesheet"/></head><body id="top"><header class="site-header" id="siteHeader">
+<div class="header-container">
+<a aria-label="Return to top of page" class="header-title" href="index.html">Screen Time, Sleep and Stress — Research Project</a>
+<button aria-controls="navMenu" aria-expanded="false" aria-label="Open navigation menu" class="menu-toggle" id="menuToggle">
+<span class="hamburger-box">
+<span class="hamburger-inner"></span>
+</span>
+</button>
+</div>
+</header><div aria-hidden="true" class="nav-overlay" id="navOverlay">
+<nav aria-label="Main Navigation" class="nav-drawer" id="navMenu">
+<div class="drawer-header">
+<span class="drawer-subtitle">Research Navigation</span>
+<button aria-label="Close navigation menu" class="close-button" id="closeMenu">×</button>
+</div>
+<ul class="nav-list"><li><a class="nav-link" href="index.html">Overview</a></li><li><a class="nav-link" href="cleaning.html">Data Preparation</a></li><li><a class="nav-link active" href="sql.html">SQL Analysis</a></li><li><a class="nav-link" href="eda.html">Exploration</a></li><li><a class="nav-link" href="findings.html">Research Findings</a></li><li><a class="nav-link" href="redesign.html">Visual Design</a></li><li><a class="nav-link" href="models.html">Model Results</a></li><li><a class="nav-link" href="methodology.html">Methodology</a></li><li><a class="nav-link" href="assignment8.html">Interactive Lab</a></li><li><a class="nav-link" href="resources.html">Resources</a></li></ul>
+<div class="drawer-footer">
+<div class="drawer-student">Seth Edwards</div>
+<div class="drawer-course">TECH 3745 01</div>
+</div>
+</nav>
+</div><main class="research-content"><section class="lead"><span class="eyebrow">RESEARCH PORTFOLIO · SETH EDWARDS</span><h1>SQL analysis</h1><p>Eight original queries with matching uploaded CSV outputs. Query 8 joins a derived occupation list, not an independent lookup table.</p></section><a class="download" href="data/sql_queries.sql">Download SQL</a><section class="card"><h2>01 · Basic Selection</h2><pre>SELECT user_id, daily_screen_time_hours, sleep_duration_hours, sleep_quality_score FROM sleep_data LIMIT 20;</pre><div class="table-wrap"><table class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th>user_id</th>
+<th>daily_screen_time_hours</th>
+<th>sleep_duration_hours</th>
+<th>sleep_quality_score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3.260000</td>
+<td>5.310000</td>
+<td>7.720000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.850000</td>
+<td>7.360000</td>
+<td>9.700000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3.040000</td>
+<td>4.500000</td>
+<td>6.380000</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9.000000</td>
+<td>6.680000</td>
+<td>5.530000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3.520000</td>
+<td>7.570000</td>
+<td>6.690000</td>
+</tr>
+<tr>
+<td>6</td>
+<td>7.260000</td>
+<td>7.790000</td>
+<td>6.160000</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4.560000</td>
+<td>6.810000</td>
+<td>6.810000</td>
+</tr>
+<tr>
+<td>8</td>
+<td>3.360000</td>
+<td>6.500000</td>
+<td>8.750000</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2.300000</td>
+<td>7.570000</td>
+<td>8.050000</td>
+</tr>
+<tr>
+<td>10</td>
+<td>9.750000</td>
+<td>4.730000</td>
+<td>5.520000</td>
+</tr>
+<tr>
+<td>11</td>
+<td>5.690000</td>
+<td>7.400000</td>
+<td>5.780000</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2.030000</td>
+<td>8.600000</td>
+<td>5.790000</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2.790000</td>
+<td>7.410000</td>
+<td>10.000000</td>
+</tr>
+<tr>
+<td>14</td>
+<td>4.670000</td>
+<td>4.230000</td>
+<td>4.660000</td>
+</tr>
+<tr>
+<td>15</td>
+<td>5.900000</td>
+<td>6.530000</td>
+<td>5.360000</td>
+</tr>
+<tr>
+<td>16</td>
+<td>2.640000</td>
+<td>7.630000</td>
+<td>7.140000</td>
+</tr>
+<tr>
+<td>17</td>
+<td>3.500000</td>
+<td>4.220000</td>
+<td>8.250000</td>
+</tr>
+<tr>
+<td>18</td>
+<td>8.050000</td>
+<td>7.810000</td>
+<td>6.230000</td>
+</tr>
+<tr>
+<td>19</td>
+<td>4.760000</td>
+<td>5.410000</td>
+<td>6.820000</td>
+</tr>
+<tr>
+<td>20</td>
+<td>1.010000</td>
+<td>6.940000</td>
+<td>8.610000</td>
+</tr>
+</tbody>
 </table></div><a class="download" href="data/query_01.csv">query_01.csv</a></section><section class="card"><h2>02 · Filtering</h2><pre>SELECT user_id, daily_screen_time_hours, sleep_quality_score FROM sleep_data WHERE daily_screen_time_hours &gt; 6 LIMIT 100;</pre><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>user_id</th>
-      <th>daily_screen_time_hours</th>
-      <th>sleep_quality_score</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>4</td>
-      <td>9.000000</td>
-      <td>5.530000</td>
-    </tr>
-    <tr>
-      <td>6</td>
-      <td>7.260000</td>
-      <td>6.160000</td>
-    </tr>
-    <tr>
-      <td>10</td>
-      <td>9.750000</td>
-      <td>5.520000</td>
-    </tr>
-    <tr>
-      <td>18</td>
-      <td>8.050000</td>
-      <td>6.230000</td>
-    </tr>
-    <tr>
-      <td>25</td>
-      <td>7.550000</td>
-      <td>6.150000</td>
-    </tr>
-    <tr>
-      <td>28</td>
-      <td>6.380000</td>
-      <td>6.230000</td>
-    </tr>
-    <tr>
-      <td>29</td>
-      <td>8.100000</td>
-      <td>6.870000</td>
-    </tr>
-    <tr>
-      <td>33</td>
-      <td>9.430000</td>
-      <td>3.120000</td>
-    </tr>
-    <tr>
-      <td>34</td>
-      <td>6.200000</td>
-      <td>8.360000</td>
-    </tr>
-    <tr>
-      <td>37</td>
-      <td>7.530000</td>
-      <td>6.570000</td>
-    </tr>
-    <tr>
-      <td>39</td>
-      <td>7.530000</td>
-      <td>5.330000</td>
-    </tr>
-    <tr>
-      <td>40</td>
-      <td>9.200000</td>
-      <td>2.990000</td>
-    </tr>
-    <tr>
-      <td>45</td>
-      <td>6.550000</td>
-      <td>5.360000</td>
-    </tr>
-    <tr>
-      <td>49</td>
-      <td>9.160000</td>
-      <td>3.950000</td>
-    </tr>
-    <tr>
-      <td>53</td>
-      <td>7.050000</td>
-      <td>4.780000</td>
-    </tr>
-    <tr>
-      <td>56</td>
-      <td>9.960000</td>
-      <td>3.070000</td>
-    </tr>
-    <tr>
-      <td>59</td>
-      <td>8.590000</td>
-      <td>4.770000</td>
-    </tr>
-    <tr>
-      <td>63</td>
-      <td>7.240000</td>
-      <td>6.620000</td>
-    </tr>
-    <tr>
-      <td>64</td>
-      <td>9.940000</td>
-      <td>4.610000</td>
-    </tr>
-    <tr>
-      <td>65</td>
-      <td>6.320000</td>
-      <td>4.450000</td>
-    </tr>
-    <tr>
-      <td>69</td>
-      <td>7.440000</td>
-      <td>5.680000</td>
-    </tr>
-    <tr>
-      <td>70</td>
-      <td>6.970000</td>
-      <td>6.030000</td>
-    </tr>
-    <tr>
-      <td>71</td>
-      <td>6.170000</td>
-      <td>6.070000</td>
-    </tr>
-    <tr>
-      <td>72</td>
-      <td>9.880000</td>
-      <td>4.670000</td>
-    </tr>
-    <tr>
-      <td>75</td>
-      <td>8.730000</td>
-      <td>3.680000</td>
-    </tr>
-    <tr>
-      <td>81</td>
-      <td>9.250000</td>
-      <td>4.130000</td>
-    </tr>
-    <tr>
-      <td>85</td>
-      <td>8.270000</td>
-      <td>3.610000</td>
-    </tr>
-    <tr>
-      <td>87</td>
-      <td>7.960000</td>
-      <td>5.310000</td>
-    </tr>
-    <tr>
-      <td>90</td>
-      <td>7.550000</td>
-      <td>3.500000</td>
-    </tr>
-    <tr>
-      <td>93</td>
-      <td>7.010000</td>
-      <td>6.680000</td>
-    </tr>
-    <tr>
-      <td>95</td>
-      <td>9.570000</td>
-      <td>3.150000</td>
-    </tr>
-    <tr>
-      <td>97</td>
-      <td>7.750000</td>
-      <td>5.190000</td>
-    </tr>
-    <tr>
-      <td>98</td>
-      <td>8.220000</td>
-      <td>4.200000</td>
-    </tr>
-    <tr>
-      <td>102</td>
-      <td>9.870000</td>
-      <td>4.840000</td>
-    </tr>
-    <tr>
-      <td>103</td>
-      <td>7.530000</td>
-      <td>5.730000</td>
-    </tr>
-    <tr>
-      <td>107</td>
-      <td>7.030000</td>
-      <td>5.770000</td>
-    </tr>
-    <tr>
-      <td>108</td>
-      <td>9.610000</td>
-      <td>4.870000</td>
-    </tr>
-    <tr>
-      <td>110</td>
-      <td>7.790000</td>
-      <td>4.850000</td>
-    </tr>
-    <tr>
-      <td>112</td>
-      <td>8.130000</td>
-      <td>5.360000</td>
-    </tr>
-    <tr>
-      <td>114</td>
-      <td>7.410000</td>
-      <td>5.580000</td>
-    </tr>
-    <tr>
-      <td>115</td>
-      <td>9.340000</td>
-      <td>4.780000</td>
-    </tr>
-    <tr>
-      <td>116</td>
-      <td>6.580000</td>
-      <td>6.170000</td>
-    </tr>
-    <tr>
-      <td>117</td>
-      <td>9.290000</td>
-      <td>2.970000</td>
-    </tr>
-    <tr>
-      <td>119</td>
-      <td>9.800000</td>
-      <td>4.080000</td>
-    </tr>
-    <tr>
-      <td>120</td>
-      <td>8.860000</td>
-      <td>3.130000</td>
-    </tr>
-    <tr>
-      <td>123</td>
-      <td>9.340000</td>
-      <td>5.880000</td>
-    </tr>
-    <tr>
-      <td>126</td>
-      <td>7.510000</td>
-      <td>5.190000</td>
-    </tr>
-    <tr>
-      <td>128</td>
-      <td>7.780000</td>
-      <td>5.900000</td>
-    </tr>
-    <tr>
-      <td>131</td>
-      <td>6.180000</td>
-      <td>5.410000</td>
-    </tr>
-    <tr>
-      <td>133</td>
-      <td>8.870000</td>
-      <td>4.470000</td>
-    </tr>
-    <tr>
-      <td>134</td>
-      <td>7.080000</td>
-      <td>4.350000</td>
-    </tr>
-    <tr>
-      <td>136</td>
-      <td>6.850000</td>
-      <td>4.950000</td>
-    </tr>
-    <tr>
-      <td>137</td>
-      <td>7.750000</td>
-      <td>5.660000</td>
-    </tr>
-    <tr>
-      <td>138</td>
-      <td>9.440000</td>
-      <td>5.530000</td>
-    </tr>
-    <tr>
-      <td>139</td>
-      <td>7.340000</td>
-      <td>8.690000</td>
-    </tr>
-    <tr>
-      <td>142</td>
-      <td>9.020000</td>
-      <td>4.610000</td>
-    </tr>
-    <tr>
-      <td>143</td>
-      <td>8.130000</td>
-      <td>5.730000</td>
-    </tr>
-    <tr>
-      <td>145</td>
-      <td>7.300000</td>
-      <td>6.030000</td>
-    </tr>
-    <tr>
-      <td>148</td>
-      <td>6.080000</td>
-      <td>5.910000</td>
-    </tr>
-    <tr>
-      <td>150</td>
-      <td>7.370000</td>
-      <td>5.660000</td>
-    </tr>
-    <tr>
-      <td>156</td>
-      <td>8.700000</td>
-      <td>3.870000</td>
-    </tr>
-    <tr>
-      <td>158</td>
-      <td>8.590000</td>
-      <td>3.780000</td>
-    </tr>
-    <tr>
-      <td>160</td>
-      <td>9.300000</td>
-      <td>2.760000</td>
-    </tr>
-    <tr>
-      <td>163</td>
-      <td>6.620000</td>
-      <td>4.920000</td>
-    </tr>
-    <tr>
-      <td>164</td>
-      <td>7.360000</td>
-      <td>4.800000</td>
-    </tr>
-    <tr>
-      <td>171</td>
-      <td>7.320000</td>
-      <td>5.460000</td>
-    </tr>
-    <tr>
-      <td>172</td>
-      <td>9.670000</td>
-      <td>2.710000</td>
-    </tr>
-    <tr>
-      <td>174</td>
-      <td>7.120000</td>
-      <td>5.900000</td>
-    </tr>
-    <tr>
-      <td>177</td>
-      <td>6.700000</td>
-      <td>6.760000</td>
-    </tr>
-    <tr>
-      <td>178</td>
-      <td>7.980000</td>
-      <td>6.140000</td>
-    </tr>
-    <tr>
-      <td>179</td>
-      <td>9.800000</td>
-      <td>4.160000</td>
-    </tr>
-    <tr>
-      <td>180</td>
-      <td>7.920000</td>
-      <td>6.360000</td>
-    </tr>
-    <tr>
-      <td>183</td>
-      <td>7.850000</td>
-      <td>5.910000</td>
-    </tr>
-    <tr>
-      <td>187</td>
-      <td>9.230000</td>
-      <td>6.200000</td>
-    </tr>
-    <tr>
-      <td>188</td>
-      <td>7.800000</td>
-      <td>6.060000</td>
-    </tr>
-    <tr>
-      <td>190</td>
-      <td>9.820000</td>
-      <td>3.850000</td>
-    </tr>
-    <tr>
-      <td>191</td>
-      <td>8.150000</td>
-      <td>5.140000</td>
-    </tr>
-    <tr>
-      <td>196</td>
-      <td>8.310000</td>
-      <td>3.810000</td>
-    </tr>
-    <tr>
-      <td>197</td>
-      <td>9.060000</td>
-      <td>5.420000</td>
-    </tr>
-    <tr>
-      <td>199</td>
-      <td>7.870000</td>
-      <td>4.070000</td>
-    </tr>
-    <tr>
-      <td>202</td>
-      <td>8.080000</td>
-      <td>3.290000</td>
-    </tr>
-    <tr>
-      <td>203</td>
-      <td>6.080000</td>
-      <td>7.150000</td>
-    </tr>
-    <tr>
-      <td>204</td>
-      <td>6.720000</td>
-      <td>9.000000</td>
-    </tr>
-    <tr>
-      <td>206</td>
-      <td>6.270000</td>
-      <td>5.800000</td>
-    </tr>
-    <tr>
-      <td>210</td>
-      <td>6.530000</td>
-      <td>4.590000</td>
-    </tr>
-    <tr>
-      <td>214</td>
-      <td>8.360000</td>
-      <td>5.660000</td>
-    </tr>
-    <tr>
-      <td>216</td>
-      <td>7.570000</td>
-      <td>3.500000</td>
-    </tr>
-    <tr>
-      <td>218</td>
-      <td>6.330000</td>
-      <td>6.160000</td>
-    </tr>
-    <tr>
-      <td>219</td>
-      <td>7.960000</td>
-      <td>7.620000</td>
-    </tr>
-    <tr>
-      <td>223</td>
-      <td>7.300000</td>
-      <td>4.570000</td>
-    </tr>
-    <tr>
-      <td>228</td>
-      <td>6.620000</td>
-      <td>3.700000</td>
-    </tr>
-    <tr>
-      <td>230</td>
-      <td>8.340000</td>
-      <td>4.220000</td>
-    </tr>
-    <tr>
-      <td>231</td>
-      <td>9.440000</td>
-      <td>3.650000</td>
-    </tr>
-    <tr>
-      <td>233</td>
-      <td>7.830000</td>
-      <td>4.520000</td>
-    </tr>
-    <tr>
-      <td>235</td>
-      <td>7.090000</td>
-      <td>6.240000</td>
-    </tr>
-    <tr>
-      <td>237</td>
-      <td>8.760000</td>
-      <td>5.680000</td>
-    </tr>
-    <tr>
-      <td>239</td>
-      <td>8.640000</td>
-      <td>4.160000</td>
-    </tr>
-    <tr>
-      <td>240</td>
-      <td>7.900000</td>
-      <td>6.970000</td>
-    </tr>
-    <tr>
-      <td>243</td>
-      <td>8.020000</td>
-      <td>5.880000</td>
-    </tr>
-    <tr>
-      <td>245</td>
-      <td>9.540000</td>
-      <td>4.810000</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th>user_id</th>
+<th>daily_screen_time_hours</th>
+<th>sleep_quality_score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>9.000000</td>
+<td>5.530000</td>
+</tr>
+<tr>
+<td>6</td>
+<td>7.260000</td>
+<td>6.160000</td>
+</tr>
+<tr>
+<td>10</td>
+<td>9.750000</td>
+<td>5.520000</td>
+</tr>
+<tr>
+<td>18</td>
+<td>8.050000</td>
+<td>6.230000</td>
+</tr>
+<tr>
+<td>25</td>
+<td>7.550000</td>
+<td>6.150000</td>
+</tr>
+<tr>
+<td>28</td>
+<td>6.380000</td>
+<td>6.230000</td>
+</tr>
+<tr>
+<td>29</td>
+<td>8.100000</td>
+<td>6.870000</td>
+</tr>
+<tr>
+<td>33</td>
+<td>9.430000</td>
+<td>3.120000</td>
+</tr>
+<tr>
+<td>34</td>
+<td>6.200000</td>
+<td>8.360000</td>
+</tr>
+<tr>
+<td>37</td>
+<td>7.530000</td>
+<td>6.570000</td>
+</tr>
+<tr>
+<td>39</td>
+<td>7.530000</td>
+<td>5.330000</td>
+</tr>
+<tr>
+<td>40</td>
+<td>9.200000</td>
+<td>2.990000</td>
+</tr>
+<tr>
+<td>45</td>
+<td>6.550000</td>
+<td>5.360000</td>
+</tr>
+<tr>
+<td>49</td>
+<td>9.160000</td>
+<td>3.950000</td>
+</tr>
+<tr>
+<td>53</td>
+<td>7.050000</td>
+<td>4.780000</td>
+</tr>
+<tr>
+<td>56</td>
+<td>9.960000</td>
+<td>3.070000</td>
+</tr>
+<tr>
+<td>59</td>
+<td>8.590000</td>
+<td>4.770000</td>
+</tr>
+<tr>
+<td>63</td>
+<td>7.240000</td>
+<td>6.620000</td>
+</tr>
+<tr>
+<td>64</td>
+<td>9.940000</td>
+<td>4.610000</td>
+</tr>
+<tr>
+<td>65</td>
+<td>6.320000</td>
+<td>4.450000</td>
+</tr>
+<tr>
+<td>69</td>
+<td>7.440000</td>
+<td>5.680000</td>
+</tr>
+<tr>
+<td>70</td>
+<td>6.970000</td>
+<td>6.030000</td>
+</tr>
+<tr>
+<td>71</td>
+<td>6.170000</td>
+<td>6.070000</td>
+</tr>
+<tr>
+<td>72</td>
+<td>9.880000</td>
+<td>4.670000</td>
+</tr>
+<tr>
+<td>75</td>
+<td>8.730000</td>
+<td>3.680000</td>
+</tr>
+<tr>
+<td>81</td>
+<td>9.250000</td>
+<td>4.130000</td>
+</tr>
+<tr>
+<td>85</td>
+<td>8.270000</td>
+<td>3.610000</td>
+</tr>
+<tr>
+<td>87</td>
+<td>7.960000</td>
+<td>5.310000</td>
+</tr>
+<tr>
+<td>90</td>
+<td>7.550000</td>
+<td>3.500000</td>
+</tr>
+<tr>
+<td>93</td>
+<td>7.010000</td>
+<td>6.680000</td>
+</tr>
+<tr>
+<td>95</td>
+<td>9.570000</td>
+<td>3.150000</td>
+</tr>
+<tr>
+<td>97</td>
+<td>7.750000</td>
+<td>5.190000</td>
+</tr>
+<tr>
+<td>98</td>
+<td>8.220000</td>
+<td>4.200000</td>
+</tr>
+<tr>
+<td>102</td>
+<td>9.870000</td>
+<td>4.840000</td>
+</tr>
+<tr>
+<td>103</td>
+<td>7.530000</td>
+<td>5.730000</td>
+</tr>
+<tr>
+<td>107</td>
+<td>7.030000</td>
+<td>5.770000</td>
+</tr>
+<tr>
+<td>108</td>
+<td>9.610000</td>
+<td>4.870000</td>
+</tr>
+<tr>
+<td>110</td>
+<td>7.790000</td>
+<td>4.850000</td>
+</tr>
+<tr>
+<td>112</td>
+<td>8.130000</td>
+<td>5.360000</td>
+</tr>
+<tr>
+<td>114</td>
+<td>7.410000</td>
+<td>5.580000</td>
+</tr>
+<tr>
+<td>115</td>
+<td>9.340000</td>
+<td>4.780000</td>
+</tr>
+<tr>
+<td>116</td>
+<td>6.580000</td>
+<td>6.170000</td>
+</tr>
+<tr>
+<td>117</td>
+<td>9.290000</td>
+<td>2.970000</td>
+</tr>
+<tr>
+<td>119</td>
+<td>9.800000</td>
+<td>4.080000</td>
+</tr>
+<tr>
+<td>120</td>
+<td>8.860000</td>
+<td>3.130000</td>
+</tr>
+<tr>
+<td>123</td>
+<td>9.340000</td>
+<td>5.880000</td>
+</tr>
+<tr>
+<td>126</td>
+<td>7.510000</td>
+<td>5.190000</td>
+</tr>
+<tr>
+<td>128</td>
+<td>7.780000</td>
+<td>5.900000</td>
+</tr>
+<tr>
+<td>131</td>
+<td>6.180000</td>
+<td>5.410000</td>
+</tr>
+<tr>
+<td>133</td>
+<td>8.870000</td>
+<td>4.470000</td>
+</tr>
+<tr>
+<td>134</td>
+<td>7.080000</td>
+<td>4.350000</td>
+</tr>
+<tr>
+<td>136</td>
+<td>6.850000</td>
+<td>4.950000</td>
+</tr>
+<tr>
+<td>137</td>
+<td>7.750000</td>
+<td>5.660000</td>
+</tr>
+<tr>
+<td>138</td>
+<td>9.440000</td>
+<td>5.530000</td>
+</tr>
+<tr>
+<td>139</td>
+<td>7.340000</td>
+<td>8.690000</td>
+</tr>
+<tr>
+<td>142</td>
+<td>9.020000</td>
+<td>4.610000</td>
+</tr>
+<tr>
+<td>143</td>
+<td>8.130000</td>
+<td>5.730000</td>
+</tr>
+<tr>
+<td>145</td>
+<td>7.300000</td>
+<td>6.030000</td>
+</tr>
+<tr>
+<td>148</td>
+<td>6.080000</td>
+<td>5.910000</td>
+</tr>
+<tr>
+<td>150</td>
+<td>7.370000</td>
+<td>5.660000</td>
+</tr>
+<tr>
+<td>156</td>
+<td>8.700000</td>
+<td>3.870000</td>
+</tr>
+<tr>
+<td>158</td>
+<td>8.590000</td>
+<td>3.780000</td>
+</tr>
+<tr>
+<td>160</td>
+<td>9.300000</td>
+<td>2.760000</td>
+</tr>
+<tr>
+<td>163</td>
+<td>6.620000</td>
+<td>4.920000</td>
+</tr>
+<tr>
+<td>164</td>
+<td>7.360000</td>
+<td>4.800000</td>
+</tr>
+<tr>
+<td>171</td>
+<td>7.320000</td>
+<td>5.460000</td>
+</tr>
+<tr>
+<td>172</td>
+<td>9.670000</td>
+<td>2.710000</td>
+</tr>
+<tr>
+<td>174</td>
+<td>7.120000</td>
+<td>5.900000</td>
+</tr>
+<tr>
+<td>177</td>
+<td>6.700000</td>
+<td>6.760000</td>
+</tr>
+<tr>
+<td>178</td>
+<td>7.980000</td>
+<td>6.140000</td>
+</tr>
+<tr>
+<td>179</td>
+<td>9.800000</td>
+<td>4.160000</td>
+</tr>
+<tr>
+<td>180</td>
+<td>7.920000</td>
+<td>6.360000</td>
+</tr>
+<tr>
+<td>183</td>
+<td>7.850000</td>
+<td>5.910000</td>
+</tr>
+<tr>
+<td>187</td>
+<td>9.230000</td>
+<td>6.200000</td>
+</tr>
+<tr>
+<td>188</td>
+<td>7.800000</td>
+<td>6.060000</td>
+</tr>
+<tr>
+<td>190</td>
+<td>9.820000</td>
+<td>3.850000</td>
+</tr>
+<tr>
+<td>191</td>
+<td>8.150000</td>
+<td>5.140000</td>
+</tr>
+<tr>
+<td>196</td>
+<td>8.310000</td>
+<td>3.810000</td>
+</tr>
+<tr>
+<td>197</td>
+<td>9.060000</td>
+<td>5.420000</td>
+</tr>
+<tr>
+<td>199</td>
+<td>7.870000</td>
+<td>4.070000</td>
+</tr>
+<tr>
+<td>202</td>
+<td>8.080000</td>
+<td>3.290000</td>
+</tr>
+<tr>
+<td>203</td>
+<td>6.080000</td>
+<td>7.150000</td>
+</tr>
+<tr>
+<td>204</td>
+<td>6.720000</td>
+<td>9.000000</td>
+</tr>
+<tr>
+<td>206</td>
+<td>6.270000</td>
+<td>5.800000</td>
+</tr>
+<tr>
+<td>210</td>
+<td>6.530000</td>
+<td>4.590000</td>
+</tr>
+<tr>
+<td>214</td>
+<td>8.360000</td>
+<td>5.660000</td>
+</tr>
+<tr>
+<td>216</td>
+<td>7.570000</td>
+<td>3.500000</td>
+</tr>
+<tr>
+<td>218</td>
+<td>6.330000</td>
+<td>6.160000</td>
+</tr>
+<tr>
+<td>219</td>
+<td>7.960000</td>
+<td>7.620000</td>
+</tr>
+<tr>
+<td>223</td>
+<td>7.300000</td>
+<td>4.570000</td>
+</tr>
+<tr>
+<td>228</td>
+<td>6.620000</td>
+<td>3.700000</td>
+</tr>
+<tr>
+<td>230</td>
+<td>8.340000</td>
+<td>4.220000</td>
+</tr>
+<tr>
+<td>231</td>
+<td>9.440000</td>
+<td>3.650000</td>
+</tr>
+<tr>
+<td>233</td>
+<td>7.830000</td>
+<td>4.520000</td>
+</tr>
+<tr>
+<td>235</td>
+<td>7.090000</td>
+<td>6.240000</td>
+</tr>
+<tr>
+<td>237</td>
+<td>8.760000</td>
+<td>5.680000</td>
+</tr>
+<tr>
+<td>239</td>
+<td>8.640000</td>
+<td>4.160000</td>
+</tr>
+<tr>
+<td>240</td>
+<td>7.900000</td>
+<td>6.970000</td>
+</tr>
+<tr>
+<td>243</td>
+<td>8.020000</td>
+<td>5.880000</td>
+</tr>
+<tr>
+<td>245</td>
+<td>9.540000</td>
+<td>4.810000</td>
+</tr>
+</tbody>
 </table></div><a class="download" href="data/query_02.csv">query_02.csv</a></section><section class="card"><h2>03 · Multiple Conditions</h2><pre>SELECT user_id, daily_screen_time_hours, sleep_duration_hours FROM sleep_data WHERE daily_screen_time_hours &gt; 6 AND sleep_duration_hours &lt; 7 LIMIT 100;</pre><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>user_id</th>
-      <th>daily_screen_time_hours</th>
-      <th>sleep_duration_hours</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>4</td>
-      <td>9.000000</td>
-      <td>6.680000</td>
-    </tr>
-    <tr>
-      <td>10</td>
-      <td>9.750000</td>
-      <td>4.730000</td>
-    </tr>
-    <tr>
-      <td>25</td>
-      <td>7.550000</td>
-      <td>4.890000</td>
-    </tr>
-    <tr>
-      <td>37</td>
-      <td>7.530000</td>
-      <td>4.330000</td>
-    </tr>
-    <tr>
-      <td>45</td>
-      <td>6.550000</td>
-      <td>4.250000</td>
-    </tr>
-    <tr>
-      <td>49</td>
-      <td>9.160000</td>
-      <td>4.770000</td>
-    </tr>
-    <tr>
-      <td>53</td>
-      <td>7.050000</td>
-      <td>4.210000</td>
-    </tr>
-    <tr>
-      <td>56</td>
-      <td>9.960000</td>
-      <td>6.250000</td>
-    </tr>
-    <tr>
-      <td>64</td>
-      <td>9.940000</td>
-      <td>4.800000</td>
-    </tr>
-    <tr>
-      <td>69</td>
-      <td>7.440000</td>
-      <td>5.680000</td>
-    </tr>
-    <tr>
-      <td>70</td>
-      <td>6.970000</td>
-      <td>6.850000</td>
-    </tr>
-    <tr>
-      <td>81</td>
-      <td>9.250000</td>
-      <td>6.830000</td>
-    </tr>
-    <tr>
-      <td>85</td>
-      <td>8.270000</td>
-      <td>4.720000</td>
-    </tr>
-    <tr>
-      <td>93</td>
-      <td>7.010000</td>
-      <td>6.330000</td>
-    </tr>
-    <tr>
-      <td>95</td>
-      <td>9.570000</td>
-      <td>5.540000</td>
-    </tr>
-    <tr>
-      <td>97</td>
-      <td>7.750000</td>
-      <td>4.300000</td>
-    </tr>
-    <tr>
-      <td>103</td>
-      <td>7.530000</td>
-      <td>4.860000</td>
-    </tr>
-    <tr>
-      <td>115</td>
-      <td>9.340000</td>
-      <td>6.970000</td>
-    </tr>
-    <tr>
-      <td>117</td>
-      <td>9.290000</td>
-      <td>5.130000</td>
-    </tr>
-    <tr>
-      <td>119</td>
-      <td>9.800000</td>
-      <td>6.960000</td>
-    </tr>
-    <tr>
-      <td>126</td>
-      <td>7.510000</td>
-      <td>4.410000</td>
-    </tr>
-    <tr>
-      <td>131</td>
-      <td>6.180000</td>
-      <td>4.810000</td>
-    </tr>
-    <tr>
-      <td>136</td>
-      <td>6.850000</td>
-      <td>6.720000</td>
-    </tr>
-    <tr>
-      <td>138</td>
-      <td>9.440000</td>
-      <td>5.290000</td>
-    </tr>
-    <tr>
-      <td>139</td>
-      <td>7.340000</td>
-      <td>6.760000</td>
-    </tr>
-    <tr>
-      <td>143</td>
-      <td>8.130000</td>
-      <td>6.820000</td>
-    </tr>
-    <tr>
-      <td>145</td>
-      <td>7.300000</td>
-      <td>6.040000</td>
-    </tr>
-    <tr>
-      <td>148</td>
-      <td>6.080000</td>
-      <td>4.640000</td>
-    </tr>
-    <tr>
-      <td>156</td>
-      <td>8.700000</td>
-      <td>4.100000</td>
-    </tr>
-    <tr>
-      <td>160</td>
-      <td>9.300000</td>
-      <td>5.790000</td>
-    </tr>
-    <tr>
-      <td>172</td>
-      <td>9.670000</td>
-      <td>5.150000</td>
-    </tr>
-    <tr>
-      <td>177</td>
-      <td>6.700000</td>
-      <td>5.740000</td>
-    </tr>
-    <tr>
-      <td>178</td>
-      <td>7.980000</td>
-      <td>6.180000</td>
-    </tr>
-    <tr>
-      <td>179</td>
-      <td>9.800000</td>
-      <td>6.640000</td>
-    </tr>
-    <tr>
-      <td>180</td>
-      <td>7.920000</td>
-      <td>5.250000</td>
-    </tr>
-    <tr>
-      <td>183</td>
-      <td>7.850000</td>
-      <td>4.370000</td>
-    </tr>
-    <tr>
-      <td>187</td>
-      <td>9.230000</td>
-      <td>5.950000</td>
-    </tr>
-    <tr>
-      <td>188</td>
-      <td>7.800000</td>
-      <td>5.120000</td>
-    </tr>
-    <tr>
-      <td>190</td>
-      <td>9.820000</td>
-      <td>6.160000</td>
-    </tr>
-    <tr>
-      <td>196</td>
-      <td>8.310000</td>
-      <td>5.030000</td>
-    </tr>
-    <tr>
-      <td>197</td>
-      <td>9.060000</td>
-      <td>6.440000</td>
-    </tr>
-    <tr>
-      <td>199</td>
-      <td>7.870000</td>
-      <td>4.540000</td>
-    </tr>
-    <tr>
-      <td>204</td>
-      <td>6.720000</td>
-      <td>4.230000</td>
-    </tr>
-    <tr>
-      <td>206</td>
-      <td>6.270000</td>
-      <td>4.660000</td>
-    </tr>
-    <tr>
-      <td>214</td>
-      <td>8.360000</td>
-      <td>4.940000</td>
-    </tr>
-    <tr>
-      <td>216</td>
-      <td>7.570000</td>
-      <td>5.940000</td>
-    </tr>
-    <tr>
-      <td>219</td>
-      <td>7.960000</td>
-      <td>6.060000</td>
-    </tr>
-    <tr>
-      <td>223</td>
-      <td>7.300000</td>
-      <td>6.650000</td>
-    </tr>
-    <tr>
-      <td>230</td>
-      <td>8.340000</td>
-      <td>4.330000</td>
-    </tr>
-    <tr>
-      <td>233</td>
-      <td>7.830000</td>
-      <td>5.620000</td>
-    </tr>
-    <tr>
-      <td>235</td>
-      <td>7.090000</td>
-      <td>5.690000</td>
-    </tr>
-    <tr>
-      <td>237</td>
-      <td>8.760000</td>
-      <td>6.090000</td>
-    </tr>
-    <tr>
-      <td>239</td>
-      <td>8.640000</td>
-      <td>4.370000</td>
-    </tr>
-    <tr>
-      <td>240</td>
-      <td>7.900000</td>
-      <td>5.410000</td>
-    </tr>
-    <tr>
-      <td>243</td>
-      <td>8.020000</td>
-      <td>4.600000</td>
-    </tr>
-    <tr>
-      <td>245</td>
-      <td>9.540000</td>
-      <td>6.790000</td>
-    </tr>
-    <tr>
-      <td>246</td>
-      <td>9.490000</td>
-      <td>5.560000</td>
-    </tr>
-    <tr>
-      <td>247</td>
-      <td>7.240000</td>
-      <td>6.100000</td>
-    </tr>
-    <tr>
-      <td>250</td>
-      <td>8.940000</td>
-      <td>4.170000</td>
-    </tr>
-    <tr>
-      <td>254</td>
-      <td>9.630000</td>
-      <td>4.640000</td>
-    </tr>
-    <tr>
-      <td>256</td>
-      <td>9.010000</td>
-      <td>5.880000</td>
-    </tr>
-    <tr>
-      <td>266</td>
-      <td>6.300000</td>
-      <td>4.790000</td>
-    </tr>
-    <tr>
-      <td>267</td>
-      <td>8.110000</td>
-      <td>4.290000</td>
-    </tr>
-    <tr>
-      <td>274</td>
-      <td>8.020000</td>
-      <td>5.310000</td>
-    </tr>
-    <tr>
-      <td>275</td>
-      <td>9.340000</td>
-      <td>4.850000</td>
-    </tr>
-    <tr>
-      <td>281</td>
-      <td>9.070000</td>
-      <td>6.230000</td>
-    </tr>
-    <tr>
-      <td>282</td>
-      <td>8.980000</td>
-      <td>6.430000</td>
-    </tr>
-    <tr>
-      <td>289</td>
-      <td>9.220000</td>
-      <td>6.780000</td>
-    </tr>
-    <tr>
-      <td>293</td>
-      <td>8.810000</td>
-      <td>5.170000</td>
-    </tr>
-    <tr>
-      <td>294</td>
-      <td>9.230000</td>
-      <td>4.770000</td>
-    </tr>
-    <tr>
-      <td>303</td>
-      <td>9.780000</td>
-      <td>5.560000</td>
-    </tr>
-    <tr>
-      <td>308</td>
-      <td>7.010000</td>
-      <td>4.910000</td>
-    </tr>
-    <tr>
-      <td>315</td>
-      <td>8.440000</td>
-      <td>6.340000</td>
-    </tr>
-    <tr>
-      <td>327</td>
-      <td>8.310000</td>
-      <td>6.900000</td>
-    </tr>
-    <tr>
-      <td>328</td>
-      <td>9.350000</td>
-      <td>5.160000</td>
-    </tr>
-    <tr>
-      <td>332</td>
-      <td>8.490000</td>
-      <td>4.110000</td>
-    </tr>
-    <tr>
-      <td>335</td>
-      <td>7.450000</td>
-      <td>5.080000</td>
-    </tr>
-    <tr>
-      <td>336</td>
-      <td>6.860000</td>
-      <td>4.710000</td>
-    </tr>
-    <tr>
-      <td>341</td>
-      <td>6.420000</td>
-      <td>4.310000</td>
-    </tr>
-    <tr>
-      <td>342</td>
-      <td>9.080000</td>
-      <td>5.720000</td>
-    </tr>
-    <tr>
-      <td>349</td>
-      <td>7.310000</td>
-      <td>6.930000</td>
-    </tr>
-    <tr>
-      <td>352</td>
-      <td>6.780000</td>
-      <td>6.350000</td>
-    </tr>
-    <tr>
-      <td>353</td>
-      <td>8.290000</td>
-      <td>6.520000</td>
-    </tr>
-    <tr>
-      <td>355</td>
-      <td>7.350000</td>
-      <td>4.350000</td>
-    </tr>
-    <tr>
-      <td>356</td>
-      <td>6.720000</td>
-      <td>4.890000</td>
-    </tr>
-    <tr>
-      <td>365</td>
-      <td>7.820000</td>
-      <td>5.780000</td>
-    </tr>
-    <tr>
-      <td>373</td>
-      <td>6.330000</td>
-      <td>4.060000</td>
-    </tr>
-    <tr>
-      <td>377</td>
-      <td>6.280000</td>
-      <td>6.930000</td>
-    </tr>
-    <tr>
-      <td>383</td>
-      <td>9.360000</td>
-      <td>5.820000</td>
-    </tr>
-    <tr>
-      <td>384</td>
-      <td>8.420000</td>
-      <td>4.140000</td>
-    </tr>
-    <tr>
-      <td>386</td>
-      <td>6.380000</td>
-      <td>6.120000</td>
-    </tr>
-    <tr>
-      <td>388</td>
-      <td>9.100000</td>
-      <td>5.370000</td>
-    </tr>
-    <tr>
-      <td>393</td>
-      <td>6.650000</td>
-      <td>6.900000</td>
-    </tr>
-    <tr>
-      <td>395</td>
-      <td>9.190000</td>
-      <td>5.680000</td>
-    </tr>
-    <tr>
-      <td>396</td>
-      <td>9.640000</td>
-      <td>6.250000</td>
-    </tr>
-    <tr>
-      <td>404</td>
-      <td>6.970000</td>
-      <td>6.620000</td>
-    </tr>
-    <tr>
-      <td>406</td>
-      <td>6.600000</td>
-      <td>6.240000</td>
-    </tr>
-    <tr>
-      <td>407</td>
-      <td>9.220000</td>
-      <td>5.390000</td>
-    </tr>
-    <tr>
-      <td>418</td>
-      <td>6.380000</td>
-      <td>5.230000</td>
-    </tr>
-    <tr>
-      <td>421</td>
-      <td>9.580000</td>
-      <td>5.000000</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th>user_id</th>
+<th>daily_screen_time_hours</th>
+<th>sleep_duration_hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>9.000000</td>
+<td>6.680000</td>
+</tr>
+<tr>
+<td>10</td>
+<td>9.750000</td>
+<td>4.730000</td>
+</tr>
+<tr>
+<td>25</td>
+<td>7.550000</td>
+<td>4.890000</td>
+</tr>
+<tr>
+<td>37</td>
+<td>7.530000</td>
+<td>4.330000</td>
+</tr>
+<tr>
+<td>45</td>
+<td>6.550000</td>
+<td>4.250000</td>
+</tr>
+<tr>
+<td>49</td>
+<td>9.160000</td>
+<td>4.770000</td>
+</tr>
+<tr>
+<td>53</td>
+<td>7.050000</td>
+<td>4.210000</td>
+</tr>
+<tr>
+<td>56</td>
+<td>9.960000</td>
+<td>6.250000</td>
+</tr>
+<tr>
+<td>64</td>
+<td>9.940000</td>
+<td>4.800000</td>
+</tr>
+<tr>
+<td>69</td>
+<td>7.440000</td>
+<td>5.680000</td>
+</tr>
+<tr>
+<td>70</td>
+<td>6.970000</td>
+<td>6.850000</td>
+</tr>
+<tr>
+<td>81</td>
+<td>9.250000</td>
+<td>6.830000</td>
+</tr>
+<tr>
+<td>85</td>
+<td>8.270000</td>
+<td>4.720000</td>
+</tr>
+<tr>
+<td>93</td>
+<td>7.010000</td>
+<td>6.330000</td>
+</tr>
+<tr>
+<td>95</td>
+<td>9.570000</td>
+<td>5.540000</td>
+</tr>
+<tr>
+<td>97</td>
+<td>7.750000</td>
+<td>4.300000</td>
+</tr>
+<tr>
+<td>103</td>
+<td>7.530000</td>
+<td>4.860000</td>
+</tr>
+<tr>
+<td>115</td>
+<td>9.340000</td>
+<td>6.970000</td>
+</tr>
+<tr>
+<td>117</td>
+<td>9.290000</td>
+<td>5.130000</td>
+</tr>
+<tr>
+<td>119</td>
+<td>9.800000</td>
+<td>6.960000</td>
+</tr>
+<tr>
+<td>126</td>
+<td>7.510000</td>
+<td>4.410000</td>
+</tr>
+<tr>
+<td>131</td>
+<td>6.180000</td>
+<td>4.810000</td>
+</tr>
+<tr>
+<td>136</td>
+<td>6.850000</td>
+<td>6.720000</td>
+</tr>
+<tr>
+<td>138</td>
+<td>9.440000</td>
+<td>5.290000</td>
+</tr>
+<tr>
+<td>139</td>
+<td>7.340000</td>
+<td>6.760000</td>
+</tr>
+<tr>
+<td>143</td>
+<td>8.130000</td>
+<td>6.820000</td>
+</tr>
+<tr>
+<td>145</td>
+<td>7.300000</td>
+<td>6.040000</td>
+</tr>
+<tr>
+<td>148</td>
+<td>6.080000</td>
+<td>4.640000</td>
+</tr>
+<tr>
+<td>156</td>
+<td>8.700000</td>
+<td>4.100000</td>
+</tr>
+<tr>
+<td>160</td>
+<td>9.300000</td>
+<td>5.790000</td>
+</tr>
+<tr>
+<td>172</td>
+<td>9.670000</td>
+<td>5.150000</td>
+</tr>
+<tr>
+<td>177</td>
+<td>6.700000</td>
+<td>5.740000</td>
+</tr>
+<tr>
+<td>178</td>
+<td>7.980000</td>
+<td>6.180000</td>
+</tr>
+<tr>
+<td>179</td>
+<td>9.800000</td>
+<td>6.640000</td>
+</tr>
+<tr>
+<td>180</td>
+<td>7.920000</td>
+<td>5.250000</td>
+</tr>
+<tr>
+<td>183</td>
+<td>7.850000</td>
+<td>4.370000</td>
+</tr>
+<tr>
+<td>187</td>
+<td>9.230000</td>
+<td>5.950000</td>
+</tr>
+<tr>
+<td>188</td>
+<td>7.800000</td>
+<td>5.120000</td>
+</tr>
+<tr>
+<td>190</td>
+<td>9.820000</td>
+<td>6.160000</td>
+</tr>
+<tr>
+<td>196</td>
+<td>8.310000</td>
+<td>5.030000</td>
+</tr>
+<tr>
+<td>197</td>
+<td>9.060000</td>
+<td>6.440000</td>
+</tr>
+<tr>
+<td>199</td>
+<td>7.870000</td>
+<td>4.540000</td>
+</tr>
+<tr>
+<td>204</td>
+<td>6.720000</td>
+<td>4.230000</td>
+</tr>
+<tr>
+<td>206</td>
+<td>6.270000</td>
+<td>4.660000</td>
+</tr>
+<tr>
+<td>214</td>
+<td>8.360000</td>
+<td>4.940000</td>
+</tr>
+<tr>
+<td>216</td>
+<td>7.570000</td>
+<td>5.940000</td>
+</tr>
+<tr>
+<td>219</td>
+<td>7.960000</td>
+<td>6.060000</td>
+</tr>
+<tr>
+<td>223</td>
+<td>7.300000</td>
+<td>6.650000</td>
+</tr>
+<tr>
+<td>230</td>
+<td>8.340000</td>
+<td>4.330000</td>
+</tr>
+<tr>
+<td>233</td>
+<td>7.830000</td>
+<td>5.620000</td>
+</tr>
+<tr>
+<td>235</td>
+<td>7.090000</td>
+<td>5.690000</td>
+</tr>
+<tr>
+<td>237</td>
+<td>8.760000</td>
+<td>6.090000</td>
+</tr>
+<tr>
+<td>239</td>
+<td>8.640000</td>
+<td>4.370000</td>
+</tr>
+<tr>
+<td>240</td>
+<td>7.900000</td>
+<td>5.410000</td>
+</tr>
+<tr>
+<td>243</td>
+<td>8.020000</td>
+<td>4.600000</td>
+</tr>
+<tr>
+<td>245</td>
+<td>9.540000</td>
+<td>6.790000</td>
+</tr>
+<tr>
+<td>246</td>
+<td>9.490000</td>
+<td>5.560000</td>
+</tr>
+<tr>
+<td>247</td>
+<td>7.240000</td>
+<td>6.100000</td>
+</tr>
+<tr>
+<td>250</td>
+<td>8.940000</td>
+<td>4.170000</td>
+</tr>
+<tr>
+<td>254</td>
+<td>9.630000</td>
+<td>4.640000</td>
+</tr>
+<tr>
+<td>256</td>
+<td>9.010000</td>
+<td>5.880000</td>
+</tr>
+<tr>
+<td>266</td>
+<td>6.300000</td>
+<td>4.790000</td>
+</tr>
+<tr>
+<td>267</td>
+<td>8.110000</td>
+<td>4.290000</td>
+</tr>
+<tr>
+<td>274</td>
+<td>8.020000</td>
+<td>5.310000</td>
+</tr>
+<tr>
+<td>275</td>
+<td>9.340000</td>
+<td>4.850000</td>
+</tr>
+<tr>
+<td>281</td>
+<td>9.070000</td>
+<td>6.230000</td>
+</tr>
+<tr>
+<td>282</td>
+<td>8.980000</td>
+<td>6.430000</td>
+</tr>
+<tr>
+<td>289</td>
+<td>9.220000</td>
+<td>6.780000</td>
+</tr>
+<tr>
+<td>293</td>
+<td>8.810000</td>
+<td>5.170000</td>
+</tr>
+<tr>
+<td>294</td>
+<td>9.230000</td>
+<td>4.770000</td>
+</tr>
+<tr>
+<td>303</td>
+<td>9.780000</td>
+<td>5.560000</td>
+</tr>
+<tr>
+<td>308</td>
+<td>7.010000</td>
+<td>4.910000</td>
+</tr>
+<tr>
+<td>315</td>
+<td>8.440000</td>
+<td>6.340000</td>
+</tr>
+<tr>
+<td>327</td>
+<td>8.310000</td>
+<td>6.900000</td>
+</tr>
+<tr>
+<td>328</td>
+<td>9.350000</td>
+<td>5.160000</td>
+</tr>
+<tr>
+<td>332</td>
+<td>8.490000</td>
+<td>4.110000</td>
+</tr>
+<tr>
+<td>335</td>
+<td>7.450000</td>
+<td>5.080000</td>
+</tr>
+<tr>
+<td>336</td>
+<td>6.860000</td>
+<td>4.710000</td>
+</tr>
+<tr>
+<td>341</td>
+<td>6.420000</td>
+<td>4.310000</td>
+</tr>
+<tr>
+<td>342</td>
+<td>9.080000</td>
+<td>5.720000</td>
+</tr>
+<tr>
+<td>349</td>
+<td>7.310000</td>
+<td>6.930000</td>
+</tr>
+<tr>
+<td>352</td>
+<td>6.780000</td>
+<td>6.350000</td>
+</tr>
+<tr>
+<td>353</td>
+<td>8.290000</td>
+<td>6.520000</td>
+</tr>
+<tr>
+<td>355</td>
+<td>7.350000</td>
+<td>4.350000</td>
+</tr>
+<tr>
+<td>356</td>
+<td>6.720000</td>
+<td>4.890000</td>
+</tr>
+<tr>
+<td>365</td>
+<td>7.820000</td>
+<td>5.780000</td>
+</tr>
+<tr>
+<td>373</td>
+<td>6.330000</td>
+<td>4.060000</td>
+</tr>
+<tr>
+<td>377</td>
+<td>6.280000</td>
+<td>6.930000</td>
+</tr>
+<tr>
+<td>383</td>
+<td>9.360000</td>
+<td>5.820000</td>
+</tr>
+<tr>
+<td>384</td>
+<td>8.420000</td>
+<td>4.140000</td>
+</tr>
+<tr>
+<td>386</td>
+<td>6.380000</td>
+<td>6.120000</td>
+</tr>
+<tr>
+<td>388</td>
+<td>9.100000</td>
+<td>5.370000</td>
+</tr>
+<tr>
+<td>393</td>
+<td>6.650000</td>
+<td>6.900000</td>
+</tr>
+<tr>
+<td>395</td>
+<td>9.190000</td>
+<td>5.680000</td>
+</tr>
+<tr>
+<td>396</td>
+<td>9.640000</td>
+<td>6.250000</td>
+</tr>
+<tr>
+<td>404</td>
+<td>6.970000</td>
+<td>6.620000</td>
+</tr>
+<tr>
+<td>406</td>
+<td>6.600000</td>
+<td>6.240000</td>
+</tr>
+<tr>
+<td>407</td>
+<td>9.220000</td>
+<td>5.390000</td>
+</tr>
+<tr>
+<td>418</td>
+<td>6.380000</td>
+<td>5.230000</td>
+</tr>
+<tr>
+<td>421</td>
+<td>9.580000</td>
+<td>5.000000</td>
+</tr>
+</tbody>
 </table></div><a class="download" href="data/query_03.csv">query_03.csv</a></section><section class="card"><h2>04 · Sorting</h2><pre>SELECT user_id, daily_screen_time_hours FROM sleep_data ORDER BY daily_screen_time_hours DESC LIMIT 20;</pre><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>user_id</th>
-      <th>daily_screen_time_hours</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>920</td>
-      <td>10.000000</td>
-    </tr>
-    <tr>
-      <td>2328</td>
-      <td>10.000000</td>
-    </tr>
-    <tr>
-      <td>10102</td>
-      <td>10.000000</td>
-    </tr>
-    <tr>
-      <td>13996</td>
-      <td>10.000000</td>
-    </tr>
-    <tr>
-      <td>14170</td>
-      <td>10.000000</td>
-    </tr>
-    <tr>
-      <td>1858</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>2016</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>5258</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>5916</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>5925</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>6071</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>6662</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>7315</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>8172</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>8358</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>9906</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>9959</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>10407</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>10485</td>
-      <td>9.990000</td>
-    </tr>
-    <tr>
-      <td>12368</td>
-      <td>9.990000</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th>user_id</th>
+<th>daily_screen_time_hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>920</td>
+<td>10.000000</td>
+</tr>
+<tr>
+<td>2328</td>
+<td>10.000000</td>
+</tr>
+<tr>
+<td>10102</td>
+<td>10.000000</td>
+</tr>
+<tr>
+<td>13996</td>
+<td>10.000000</td>
+</tr>
+<tr>
+<td>14170</td>
+<td>10.000000</td>
+</tr>
+<tr>
+<td>1858</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>5258</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>5916</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>5925</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>6071</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>6662</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>7315</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>8172</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>8358</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>9906</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>9959</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>10407</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>10485</td>
+<td>9.990000</td>
+</tr>
+<tr>
+<td>12368</td>
+<td>9.990000</td>
+</tr>
+</tbody>
 </table></div><a class="download" href="data/query_04.csv">query_04.csv</a></section><section class="card"><h2>05 · Aggregation</h2><pre>SELECT COUNT(*) AS participants, ROUND(AVG(daily_screen_time_hours),2) AS avg_screen_time, ROUND(AVG(sleep_duration_hours),2) AS avg_sleep FROM sleep_data;</pre><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>records</th>
-      <th>avg_screen_time</th>
-      <th>avg_sleep</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>15000</td>
-      <td>5.500000</td>
-      <td>6.510000</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th>records</th>
+<th>avg_screen_time</th>
+<th>avg_sleep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15000</td>
+<td>5.500000</td>
+<td>6.510000</td>
+</tr>
+</tbody>
 </table></div><a class="download" href="data/query_05.csv">query_05.csv</a></section><section class="card"><h2>06 · Group Comparison</h2><pre>SELECT screen_time_group, COUNT(*) AS participants, ROUND(AVG(sleep_quality_score),2) AS avg_sleep_quality, ROUND(AVG(sleep_duration_hours),2) AS avg_sleep_duration FROM sleep_data GROUP BY screen_time_group ORDER BY avg_sleep_quality;</pre><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>screen_time_group</th>
-      <th>records</th>
-      <th>avg_sleep_quality</th>
-      <th>avg_sleep_duration</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>High (&gt;6h)</td>
-      <td>6615</td>
-      <td>5.000000</td>
-      <td>6.510000</td>
-    </tr>
-    <tr>
-      <td>Moderate (3-6h)</td>
-      <td>5037</td>
-      <td>6.740000</td>
-      <td>6.500000</td>
-    </tr>
-    <tr>
-      <td>Low (&lt;=3h)</td>
-      <td>3348</td>
-      <td>7.960000</td>
-      <td>6.520000</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th>screen_time_group</th>
+<th>records</th>
+<th>avg_sleep_quality</th>
+<th>avg_sleep_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High (&gt;6h)</td>
+<td>6615</td>
+<td>5.000000</td>
+<td>6.510000</td>
+</tr>
+<tr>
+<td>Moderate (3-6h)</td>
+<td>5037</td>
+<td>6.740000</td>
+<td>6.500000</td>
+</tr>
+<tr>
+<td>Low (&lt;=3h)</td>
+<td>3348</td>
+<td>7.960000</td>
+<td>6.520000</td>
+</tr>
+</tbody>
 </table></div><a class="download" href="data/query_06.csv">query_06.csv</a></section><section class="card"><h2>07 · Having</h2><pre>SELECT occupation, COUNT(*) AS participants, ROUND(AVG(daily_screen_time_hours),2) AS avg_screen_time FROM sleep_data GROUP BY occupation HAVING COUNT(*) &gt;= 30 ORDER BY avg_screen_time DESC;</pre><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>occupation</th>
-      <th>records</th>
-      <th>avg_screen_time</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Student</td>
-      <td>1861</td>
-      <td>5.630000</td>
-    </tr>
-    <tr>
-      <td>Software Engineer</td>
-      <td>1917</td>
-      <td>5.550000</td>
-    </tr>
-    <tr>
-      <td>Manager</td>
-      <td>1962</td>
-      <td>5.540000</td>
-    </tr>
-    <tr>
-      <td>Doctor</td>
-      <td>1922</td>
-      <td>5.490000</td>
-    </tr>
-    <tr>
-      <td>Teacher</td>
-      <td>1797</td>
-      <td>5.470000</td>
-    </tr>
-    <tr>
-      <td>Researcher</td>
-      <td>1837</td>
-      <td>5.460000</td>
-    </tr>
-    <tr>
-      <td>Designer</td>
-      <td>1813</td>
-      <td>5.450000</td>
-    </tr>
-    <tr>
-      <td>Freelancer</td>
-      <td>1891</td>
-      <td>5.410000</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th>occupation</th>
+<th>records</th>
+<th>avg_screen_time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Student</td>
+<td>1861</td>
+<td>5.630000</td>
+</tr>
+<tr>
+<td>Software Engineer</td>
+<td>1917</td>
+<td>5.550000</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td>1962</td>
+<td>5.540000</td>
+</tr>
+<tr>
+<td>Doctor</td>
+<td>1922</td>
+<td>5.490000</td>
+</tr>
+<tr>
+<td>Teacher</td>
+<td>1797</td>
+<td>5.470000</td>
+</tr>
+<tr>
+<td>Researcher</td>
+<td>1837</td>
+<td>5.460000</td>
+</tr>
+<tr>
+<td>Designer</td>
+<td>1813</td>
+<td>5.450000</td>
+</tr>
+<tr>
+<td>Freelancer</td>
+<td>1891</td>
+<td>5.410000</td>
+</tr>
+</tbody>
 </table></div><a class="download" href="data/query_07.csv">query_07.csv</a></section><section class="card"><h2>08 · Join</h2><pre>SELECT d.occupation, COUNT(*) AS participants, ROUND(AVG(d.sleep_quality_score),2) AS avg_sleep_quality FROM sleep_data d JOIN (SELECT DISTINCT occupation FROM sleep_data WHERE occupation IS NOT NULL) o ON d.occupation=o.occupation GROUP BY d.occupation ORDER BY participants DESC;</pre><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>occupation</th>
-      <th>records</th>
-      <th>avg_sleep_quality</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Manager</td>
-      <td>1962</td>
-      <td>6.210000</td>
-    </tr>
-    <tr>
-      <td>Doctor</td>
-      <td>1922</td>
-      <td>6.260000</td>
-    </tr>
-    <tr>
-      <td>Software Engineer</td>
-      <td>1917</td>
-      <td>6.200000</td>
-    </tr>
-    <tr>
-      <td>Freelancer</td>
-      <td>1891</td>
-      <td>6.280000</td>
-    </tr>
-    <tr>
-      <td>Student</td>
-      <td>1861</td>
-      <td>6.110000</td>
-    </tr>
-    <tr>
-      <td>Researcher</td>
-      <td>1837</td>
-      <td>6.290000</td>
-    </tr>
-    <tr>
-      <td>Designer</td>
-      <td>1813</td>
-      <td>6.330000</td>
-    </tr>
-    <tr>
-      <td>Teacher</td>
-      <td>1797</td>
-      <td>6.300000</td>
-    </tr>
-  </tbody>
-</table></div><a class="download" href="data/query_08.csv">query_08.csv</a></section><div class="grid"><figure><img loading="lazy" src="graphs/10_sql_screen_group_quality.png" alt="Query 6: sleep quality by screen-time group"><figcaption>Query 6: sleep quality by screen-time group</figcaption></figure><figure><img loading="lazy" src="graphs/11_sql_occupation_screen.png" alt="Query 7: mean screen time by occupation"><figcaption>Query 7: mean screen time by occupation</figcaption></figure></div></main><footer>Screen / Sleep Lab · Kean University · <a href="resources.html">Research resources</a></footer></body></html>
+<thead>
+<tr style="text-align: right;">
+<th>occupation</th>
+<th>records</th>
+<th>avg_sleep_quality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manager</td>
+<td>1962</td>
+<td>6.210000</td>
+</tr>
+<tr>
+<td>Doctor</td>
+<td>1922</td>
+<td>6.260000</td>
+</tr>
+<tr>
+<td>Software Engineer</td>
+<td>1917</td>
+<td>6.200000</td>
+</tr>
+<tr>
+<td>Freelancer</td>
+<td>1891</td>
+<td>6.280000</td>
+</tr>
+<tr>
+<td>Student</td>
+<td>1861</td>
+<td>6.110000</td>
+</tr>
+<tr>
+<td>Researcher</td>
+<td>1837</td>
+<td>6.290000</td>
+</tr>
+<tr>
+<td>Designer</td>
+<td>1813</td>
+<td>6.330000</td>
+</tr>
+<tr>
+<td>Teacher</td>
+<td>1797</td>
+<td>6.300000</td>
+</tr>
+</tbody>
+</table></div><a class="download" href="data/query_08.csv">query_08.csv</a></section><div class="grid"><figure><img alt="Query 6: sleep quality by screen-time group" loading="lazy" src="graphs/10_sql_screen_group_quality.png"/><figcaption>Query 6: sleep quality by screen-time group</figcaption></figure><figure><img alt="Query 7: mean screen time by occupation" loading="lazy" src="graphs/11_sql_occupation_screen.png"/><figcaption>Query 7: mean screen time by occupation</figcaption></figure></div></main><footer class="site-footer">
+<div class="container footer-content">
+<div class="footer-text">
+<p class="footer-title">Screen Time, Sleep and Stress</p>
+<p class="footer-sub">Seth Edwards • TECH 3745 01 • College Research Project</p>
+</div>
+<a aria-label="Back to top" class="back-to-top" href="#top">
+<span>Back to Top</span>
+<svg fill="none" height="14" viewbox="0 0 16 16" width="14" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 12.6667V3.33334M8 3.33334L3.33333 8M8 3.33334L12.6667 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path>
+</svg>
+</a>
+</div>
+</footer><script src="assets/navigation.js?v=restored-1"></script></body></html>

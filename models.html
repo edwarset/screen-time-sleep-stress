@@ -1,314 +1,349 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model results | Screen / Sleep Lab</title><link rel="stylesheet" href="assets/style.css"></head><body><header><div class="brand">◒ SCREEN / SLEEP <small>LAB</small></div><nav aria-label="Main navigation"><a href="index.html" class="">Overview</a><a href="cleaning.html" class="">Data</a><a href="sql.html" class="">SQL analysis</a><a href="eda.html" class="">Exploration</a><a href="findings.html" class="">Findings</a><a href="redesign.html" class="">Visual design</a><a href="models.html" class="active">Model results</a><a href="methodology.html" class="">Methodology</a><a href="assignment8.html" class="">Interactive lab</a><a href="resources.html" class="">Resources</a></nav></header><main><section class="lead"><span class="eyebrow">RESEARCH PORTFOLIO · SETH EDWARDS</span><h1>Model results</h1><p>Repeated validation of 15 regression models; lower RMSE is better.</p></section><div class="metrics"><div class="metric"><strong>15,000</strong><span>Dataset records</span></div><div class="metric"><strong>15</strong><span>Models compared</span></div><div class="metric"><strong>375</strong><span>Fold evaluations</span></div><div class="metric"><strong>0.8334</strong><span>Best mean RMSE</span></div></div><section class="card"><h2>Repeated cross-validation</h2><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>Model</th>
-      <th>Mean_RMSE</th>
-      <th>SD</th>
-      <th>Evaluations</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Tobit Regression</td>
-      <td>0.833364</td>
-      <td>0.013256</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>Polynomial Regression</td>
-      <td>0.837009</td>
-      <td>0.013204</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>Extra Trees</td>
-      <td>0.842309</td>
-      <td>0.013651</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>Histogram Gradient Boosting</td>
-      <td>0.843432</td>
-      <td>0.014042</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>Gradient Boosting</td>
-      <td>0.845179</td>
-      <td>0.014440</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>Random Forest</td>
-      <td>0.846640</td>
-      <td>0.014156</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>Spline Regression</td>
-      <td>0.847961</td>
-      <td>0.012745</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>SVR</td>
-      <td>0.860357</td>
-      <td>0.012110</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>Decision Tree</td>
-      <td>0.889800</td>
-      <td>0.016991</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>Linear Regression</td>
-      <td>0.925649</td>
-      <td>0.014749</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>Ridge</td>
-      <td>0.925649</td>
-      <td>0.014749</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>Lasso</td>
-      <td>0.925865</td>
-      <td>0.014788</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>ElasticNet</td>
-      <td>0.925886</td>
-      <td>0.014779</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>KNN</td>
-      <td>0.959911</td>
-      <td>0.017211</td>
-      <td>25</td>
-    </tr>
-    <tr>
-      <td>Mean Baseline</td>
-      <td>2.750870</td>
-      <td>0.032639</td>
-      <td>25</td>
-    </tr>
-  </tbody>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Model results | Screen / Sleep Lab</title><link href="assets/style.css?v=restored-1" rel="stylesheet"/></head><body id="top"><header class="site-header" id="siteHeader">
+<div class="header-container">
+<a aria-label="Return to top of page" class="header-title" href="index.html">Screen Time, Sleep and Stress — Research Project</a>
+<button aria-controls="navMenu" aria-expanded="false" aria-label="Open navigation menu" class="menu-toggle" id="menuToggle">
+<span class="hamburger-box">
+<span class="hamburger-inner"></span>
+</span>
+</button>
+</div>
+</header><div aria-hidden="true" class="nav-overlay" id="navOverlay">
+<nav aria-label="Main Navigation" class="nav-drawer" id="navMenu">
+<div class="drawer-header">
+<span class="drawer-subtitle">Research Navigation</span>
+<button aria-label="Close navigation menu" class="close-button" id="closeMenu">×</button>
+</div>
+<ul class="nav-list"><li><a class="nav-link" href="index.html">Overview</a></li><li><a class="nav-link" href="cleaning.html">Data Preparation</a></li><li><a class="nav-link" href="sql.html">SQL Analysis</a></li><li><a class="nav-link" href="eda.html">Exploration</a></li><li><a class="nav-link" href="findings.html">Research Findings</a></li><li><a class="nav-link" href="redesign.html">Visual Design</a></li><li><a class="nav-link active" href="models.html">Model Results</a></li><li><a class="nav-link" href="methodology.html">Methodology</a></li><li><a class="nav-link" href="assignment8.html">Interactive Lab</a></li><li><a class="nav-link" href="resources.html">Resources</a></li></ul>
+<div class="drawer-footer">
+<div class="drawer-student">Seth Edwards</div>
+<div class="drawer-course">TECH 3745 01</div>
+</div>
+</nav>
+</div><main class="research-content"><section class="lead"><span class="eyebrow">RESEARCH PORTFOLIO · SETH EDWARDS</span><h1>Model results</h1><p>Repeated validation of 15 regression models; lower RMSE is better.</p></section><div class="metrics"><div class="metric"><strong>15,000</strong><span>Dataset records</span></div><div class="metric"><strong>15</strong><span>Models compared</span></div><div class="metric"><strong>375</strong><span>Fold evaluations</span></div><div class="metric"><strong>0.8334</strong><span>Best mean RMSE</span></div></div><section class="card"><h2>Repeated cross-validation</h2><div class="table-wrap"><table class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th>Model</th>
+<th>Mean_RMSE</th>
+<th>SD</th>
+<th>Evaluations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tobit Regression</td>
+<td>0.833364</td>
+<td>0.013256</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Polynomial Regression</td>
+<td>0.837009</td>
+<td>0.013204</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Extra Trees</td>
+<td>0.842309</td>
+<td>0.013651</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Histogram Gradient Boosting</td>
+<td>0.843432</td>
+<td>0.014042</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Gradient Boosting</td>
+<td>0.845179</td>
+<td>0.014440</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td>0.846640</td>
+<td>0.014156</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Spline Regression</td>
+<td>0.847961</td>
+<td>0.012745</td>
+<td>25</td>
+</tr>
+<tr>
+<td>SVR</td>
+<td>0.860357</td>
+<td>0.012110</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Decision Tree</td>
+<td>0.889800</td>
+<td>0.016991</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Linear Regression</td>
+<td>0.925649</td>
+<td>0.014749</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Ridge</td>
+<td>0.925649</td>
+<td>0.014749</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Lasso</td>
+<td>0.925865</td>
+<td>0.014788</td>
+<td>25</td>
+</tr>
+<tr>
+<td>ElasticNet</td>
+<td>0.925886</td>
+<td>0.014779</td>
+<td>25</td>
+</tr>
+<tr>
+<td>KNN</td>
+<td>0.959911</td>
+<td>0.017211</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Mean Baseline</td>
+<td>2.750870</td>
+<td>0.032639</td>
+<td>25</td>
+</tr>
+</tbody>
 </table></div><a class="download" href="results/repeated_nested_results.csv">Fold-level results</a></section><section class="card"><h2>Tobit evaluation</h2><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>Model</th>
-      <th>CV_RMSE</th>
-      <th>CV_SD</th>
-      <th>Test_R2</th>
-      <th>Test_RMSE</th>
-      <th>Test_MAE</th>
-      <th>Boundary_RMSE</th>
-      <th>Interior_RMSE</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Tobit Regression</td>
-      <td>0.833224</td>
-      <td>0.010155</td>
-      <td>0.904165</td>
-      <td>0.849252</td>
-      <td>0.609256</td>
-      <td>0.428649</td>
-      <td>0.965753</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th>Model</th>
+<th>CV_RMSE</th>
+<th>CV_SD</th>
+<th>Test_R2</th>
+<th>Test_RMSE</th>
+<th>Test_MAE</th>
+<th>Boundary_RMSE</th>
+<th>Interior_RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tobit Regression</td>
+<td>0.833224</td>
+<td>0.010155</td>
+<td>0.904165</td>
+<td>0.849252</td>
+<td>0.609256</td>
+<td>0.428649</td>
+<td>0.965753</td>
+</tr>
+</tbody>
 </table></div><p>The previously inspected test split is descriptive, not an untouched independent test.</p></section><section class="card"><h2>Statistical comparisons</h2><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>Model</th>
-      <th>RMSE_Difference</th>
-      <th>CI_Lower</th>
-      <th>CI_Upper</th>
-      <th>P_Value</th>
-      <th>Adjusted_P_Value</th>
-      <th>Significant</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Decision Tree</td>
-      <td>0.056436</td>
-      <td>0.047170</td>
-      <td>0.065702</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>ElasticNet</td>
-      <td>0.092522</td>
-      <td>0.084564</td>
-      <td>0.100480</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>Extra Trees</td>
-      <td>0.008945</td>
-      <td>0.006811</td>
-      <td>0.011078</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>Gradient Boosting</td>
-      <td>0.011815</td>
-      <td>0.008722</td>
-      <td>0.014909</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>Histogram Gradient Boosting</td>
-      <td>0.010068</td>
-      <td>0.007376</td>
-      <td>0.012760</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>KNN</td>
-      <td>0.126547</td>
-      <td>0.112407</td>
-      <td>0.140686</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>Lasso</td>
-      <td>0.092501</td>
-      <td>0.084556</td>
-      <td>0.100446</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>Linear Regression</td>
-      <td>0.092285</td>
-      <td>0.084300</td>
-      <td>0.100270</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>Mean Baseline</td>
-      <td>1.917506</td>
-      <td>1.876342</td>
-      <td>1.958671</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>Polynomial Regression</td>
-      <td>0.003645</td>
-      <td>0.002440</td>
-      <td>0.004851</td>
-      <td>0.000002</td>
-      <td>0.000002</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>Random Forest</td>
-      <td>0.013276</td>
-      <td>0.009089</td>
-      <td>0.017463</td>
-      <td>0.000001</td>
-      <td>0.000002</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>Ridge</td>
-      <td>0.092285</td>
-      <td>0.084300</td>
-      <td>0.100270</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>SVR</td>
-      <td>0.026993</td>
-      <td>0.020834</td>
-      <td>0.033151</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-    <tr>
-      <td>Spline Regression</td>
-      <td>0.014597</td>
-      <td>0.011944</td>
-      <td>0.017249</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>True</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th>Model</th>
+<th>RMSE_Difference</th>
+<th>CI_Lower</th>
+<th>CI_Upper</th>
+<th>P_Value</th>
+<th>Adjusted_P_Value</th>
+<th>Significant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision Tree</td>
+<td>0.056436</td>
+<td>0.047170</td>
+<td>0.065702</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+<tr>
+<td>ElasticNet</td>
+<td>0.092522</td>
+<td>0.084564</td>
+<td>0.100480</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Extra Trees</td>
+<td>0.008945</td>
+<td>0.006811</td>
+<td>0.011078</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Gradient Boosting</td>
+<td>0.011815</td>
+<td>0.008722</td>
+<td>0.014909</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Histogram Gradient Boosting</td>
+<td>0.010068</td>
+<td>0.007376</td>
+<td>0.012760</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+<tr>
+<td>KNN</td>
+<td>0.126547</td>
+<td>0.112407</td>
+<td>0.140686</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Lasso</td>
+<td>0.092501</td>
+<td>0.084556</td>
+<td>0.100446</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Linear Regression</td>
+<td>0.092285</td>
+<td>0.084300</td>
+<td>0.100270</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Mean Baseline</td>
+<td>1.917506</td>
+<td>1.876342</td>
+<td>1.958671</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Polynomial Regression</td>
+<td>0.003645</td>
+<td>0.002440</td>
+<td>0.004851</td>
+<td>0.000002</td>
+<td>0.000002</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td>0.013276</td>
+<td>0.009089</td>
+<td>0.017463</td>
+<td>0.000001</td>
+<td>0.000002</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Ridge</td>
+<td>0.092285</td>
+<td>0.084300</td>
+<td>0.100270</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+<tr>
+<td>SVR</td>
+<td>0.026993</td>
+<td>0.020834</td>
+<td>0.033151</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Spline Regression</td>
+<td>0.014597</td>
+<td>0.011944</td>
+<td>0.017249</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>True</td>
+</tr>
+</tbody>
 </table></div><p>Exploratory paired comparisons; repeated folds are dependent.</p></section><section class="card"><h2>Feature gating</h2><div class="table-wrap"><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>Configuration</th>
-      <th>Features</th>
-      <th>Mean_RMSE</th>
-      <th>SD</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Ungated - All Features</td>
-      <td>12</td>
-      <td>0.618747</td>
-      <td>0.011411</td>
-    </tr>
-    <tr>
-      <td>Remove User ID Only</td>
-      <td>11</td>
-      <td>0.618845</td>
-      <td>0.010927</td>
-    </tr>
-    <tr>
-      <td>Two Features Only</td>
-      <td>2</td>
-      <td>0.853257</td>
-      <td>0.015373</td>
-    </tr>
-    <tr>
-      <td>Original Gated</td>
-      <td>10</td>
-      <td>0.853823</td>
-      <td>0.013920</td>
-    </tr>
-    <tr>
-      <td>Remove Mental Fatigue Only</td>
-      <td>11</td>
-      <td>0.854813</td>
-      <td>0.013418</td>
-    </tr>
-    <tr>
-      <td>Strict Gate - No Sleep Quality</td>
-      <td>9</td>
-      <td>1.183083</td>
-      <td>0.015967</td>
-    </tr>
-  </tbody>
-</table></div><figure><img loading="lazy" src="results/feature_gating_comparison.png" alt="Feature gating sensitivity"><figcaption>Feature gating sensitivity</figcaption></figure></section><div class="grid"><figure><img loading="lazy" src="results/final_model_confidence_intervals.png" alt="Model comparison intervals"><figcaption>Model comparison intervals</figcaption></figure><figure><img loading="lazy" src="results/boundary_error_comparison.png" alt="Earlier boundary-error benchmark"><figcaption>Earlier boundary-error benchmark</figcaption></figure><figure><img loading="lazy" src="results/grouped_permutation_importance.png" alt="Grouped permutation importance"><figcaption>Grouped permutation importance</figcaption></figure><figure><img loading="lazy" src="results/repeated_permutation_importance.png" alt="Repeated permutation importance"><figcaption>Repeated permutation importance</figcaption></figure><figure><img loading="lazy" src="results/partial_dependence.png" alt="Partial dependence"><figcaption>Partial dependence</figcaption></figure><figure><img loading="lazy" src="results/partial_dependence_interaction.png" alt="Interaction partial dependence"><figcaption>Interaction partial dependence</figcaption></figure></div></main><footer>Screen / Sleep Lab · Kean University · <a href="resources.html">Research resources</a></footer></body></html>
+<thead>
+<tr style="text-align: right;">
+<th>Configuration</th>
+<th>Features</th>
+<th>Mean_RMSE</th>
+<th>SD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ungated - All Features</td>
+<td>12</td>
+<td>0.618747</td>
+<td>0.011411</td>
+</tr>
+<tr>
+<td>Remove User ID Only</td>
+<td>11</td>
+<td>0.618845</td>
+<td>0.010927</td>
+</tr>
+<tr>
+<td>Two Features Only</td>
+<td>2</td>
+<td>0.853257</td>
+<td>0.015373</td>
+</tr>
+<tr>
+<td>Original Gated</td>
+<td>10</td>
+<td>0.853823</td>
+<td>0.013920</td>
+</tr>
+<tr>
+<td>Remove Mental Fatigue Only</td>
+<td>11</td>
+<td>0.854813</td>
+<td>0.013418</td>
+</tr>
+<tr>
+<td>Strict Gate - No Sleep Quality</td>
+<td>9</td>
+<td>1.183083</td>
+<td>0.015967</td>
+</tr>
+</tbody>
+</table></div><figure><img alt="Feature gating sensitivity" loading="lazy" src="results/feature_gating_comparison.png"/><figcaption>Feature gating sensitivity</figcaption></figure></section><div class="grid"><figure><img alt="Model comparison intervals" loading="lazy" src="results/final_model_confidence_intervals.png"/><figcaption>Model comparison intervals</figcaption></figure><figure><img alt="Earlier boundary-error benchmark" loading="lazy" src="results/boundary_error_comparison.png"/><figcaption>Earlier boundary-error benchmark</figcaption></figure><figure><img alt="Grouped permutation importance" loading="lazy" src="results/grouped_permutation_importance.png"/><figcaption>Grouped permutation importance</figcaption></figure><figure><img alt="Repeated permutation importance" loading="lazy" src="results/repeated_permutation_importance.png"/><figcaption>Repeated permutation importance</figcaption></figure><figure><img alt="Partial dependence" loading="lazy" src="results/partial_dependence.png"/><figcaption>Partial dependence</figcaption></figure><figure><img alt="Interaction partial dependence" loading="lazy" src="results/partial_dependence_interaction.png"/><figcaption>Interaction partial dependence</figcaption></figure></div></main><footer class="site-footer">
+<div class="container footer-content">
+<div class="footer-text">
+<p class="footer-title">Screen Time, Sleep and Stress</p>
+<p class="footer-sub">Seth Edwards • TECH 3745 01 • College Research Project</p>
+</div>
+<a aria-label="Back to top" class="back-to-top" href="#top">
+<span>Back to Top</span>
+<svg fill="none" height="14" viewbox="0 0 16 16" width="14" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 12.6667V3.33334M8 3.33334L3.33333 8M8 3.33334L12.6667 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path>
+</svg>
+</a>
+</div>
+</footer><script src="assets/navigation.js?v=restored-1"></script></body></html>
